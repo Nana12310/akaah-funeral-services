@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - {{ brandName }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1f2937">
+</head>
+<body class="bg-gray-50">
+    {% include 'partials/admin_nav.html' %}
+    
+    <div class="container mx-auto px-4 py-8">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-800">{{ title }}</h1>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="mb-6">
+            <div class="flex gap-2 flex-wrap">
+                <a href="{{ url_for('admin_invoices') }}" 
+                   class="px-4 py-2 rounded-lg {{ 'bg-blue-600 text-white' if not status_filter else 'bg-gray-200 text-gray-700 hover:bg-gray-300' }} transition">
+                    All
+                </a>
+                <a href="{{ url_for('admin_invoices', status='draft') }}" 
+                   class="px-4 py-2 rounded-lg {{ 'bg-blue-600 text-white' if status_filter == 'draft' else 'bg-gray-200 text-gray-700 hover:bg-gray-300' }} transition">
+                    Draft
+                </a>
+                <a href="{{ url_for('admin_invoices', status='sent') }}" 
+                   class="px-4 py-2 rounded-lg {{ 'bg-blue-600 text-white' if status_filter == 'sent' else 'bg-gray-200 text-gray-700 hover:bg-gray-300' }} transition">
+                    Sent
+                </a>
+                <a href="{{ url_for('admin_invoices', status='partial') }}" 
+                   class="px-4 py-2 rounded-lg {{ 'bg-blue-600 text-white' if status_filter == 'partial' else 'bg-gray-200 text-gray-700 hover:bg-gray-300' }} transition">
+                    Partial
+                </a>
+                <a href="{{ url_for('admin_invoices', status='paid') }}" 
+                   class="px-4 py-2 rounded-lg {{ 'bg-blue-600 text-white' if status_filter == 'paid' else 'bg-gray-200 text-gray-700 hover:bg-gray-300' }} transition">
+                    Paid
+                </a>
+            </div>
+        </div>
+
+        <!-- Invoices Table -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invoice #</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Service</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for invoice in invoices %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm font-medium text-gray-900">{{ invoice.invoice_number }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">{{ invoice.customer_name }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">{{ invoice.service_type.replace('_', ' ').title() }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-900">${{ "%.2f"|format(invoice.total_amount) }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                         {% if invoice.status == 'paid' %}bg-green-100 text-green-800
+                                         {% elif invoice.status == 'partial' %}bg-yellow-100 text-yellow-800
+                                         {% elif invoice.status == 'sent' %}bg-blue-100 text-blue-800
+                                         {% else %}bg-gray-100 text-gray-800{% endif %}">
+                                {{ invoice.status.title() }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="text-sm text-gray-500">{{ invoice.issue_date }}</div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                            <a href="{{ url_for('admin_invoice_detail', invoice_id=invoice.id) }}" 
+                               class="text-blue-600 hover:text-blue-900 mr-3">View</a>
+                            <a href="{{ url_for('admin_invoice_pdf', invoice_id=invoice.id) }}" 
+                               class="text-green-600 hover:text-green-900">PDF</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="px-6 py-4 text-center text-gray-500">
+                            No invoices found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+</body>
+</html>

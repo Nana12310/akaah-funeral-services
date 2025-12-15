@@ -1,0 +1,16 @@
+[
+  {
+    "id": "02e2bf4a-c861-403c-8ca2-88f254c48075",
+    "type": "casket",
+    "name": "Classic Mahogany Casket",
+    "price": 3500,
+    "imageUrl": "https://via.placeholder.com/600x400?text=Mahogany+Casket"
+  },
+  {
+    "id": "e6e33fcf-30c6-4ace-972c-3d4c7294838b",
+    "type": "ambulance",
+    "name": "Ambulance Service - Kumasi City",
+    "price": 800,
+    "imageUrl": "https://via.placeholder.com/600x400?text=Ambulance+Service"
+  }
+]

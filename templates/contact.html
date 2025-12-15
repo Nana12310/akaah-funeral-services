@@ -1,0 +1,98 @@
+{% include 'partials/header.html' %}
+
+<section class="container">
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <h1 class="h3 mb-3">Contact Us</h1>
+      <p class="text-muted mb-4">
+        We are based in <strong>Kumasi – Oduom, Ghana</strong>. Reach out to us
+        to enquire about caskets, ambulance services, funeral accessories and
+        full funeral logistics.
+      </p>
+
+      {% if successMessage %}
+      <div class="alert alert-success">{{ successMessage }}</div>
+      {% endif %}
+
+      <form method="POST" action="/contact" class="contact-form">
+        <div class="mb-3">
+          <label for="name" class="form-label">Full name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="name"
+            name="name"
+            value="{{ (formData.name if formData else '') or '' }}"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email address</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            value="{{ (formData.email if formData else '') or '' }}"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">How can we help?</label>
+          <textarea
+            class="form-control"
+            id="message"
+            name="message"
+            rows="4"
+            required
+          >{{ (formData.message if formData else '') or '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-accent">Send Message</button>
+      </form>
+
+      <div class="mt-4">
+        <p class="mb-1">
+          Phone:
+          <a href="tel:0244575379" class="text-decoration-none">
+            0244575379
+          </a>
+        </p>
+        <p class="mb-3">
+          Email:
+          <a
+            href="mailto:mckeownahenkora@gmail.com"
+            class="text-decoration-none"
+          >
+            mckeownahenkora@gmail.com
+          </a>
+        </p>
+        <a
+          href="https://wa.me/2332444575379"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-outline-success btn-sm"
+        >
+          Message us on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="map-card rounded-4 overflow-hidden shadow-sm h-100">
+        <div class="ratio ratio-4x3">
+          <iframe
+            src="https://www.google.com/maps?q=Kumasi%20Oduom%20Ghana&output=embed"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <div class="p-3 small text-muted">
+          Exact directions can be provided when you call or message us.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'partials/footer.html' %}

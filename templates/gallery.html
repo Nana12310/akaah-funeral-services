@@ -1,0 +1,84 @@
+{% include 'partials/header.html' %}
+
+<section class="container">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 mb-1">Gallery</h1>
+      <p class="text-muted mb-0">
+        Browse selected caskets and ambulance services available at Akaah Casket
+        and Funeral Services.
+      </p>
+    </div>
+    <a href="/contact" class="btn btn-outline-secondary mt-3 mt-md-0">
+      Request Pricing & Availability
+    </a>
+  </div>
+
+  <div class="mb-4">
+    <ul class="nav nav-pills gallery-pills">
+      <li class="nav-item">
+        <button class="nav-link active" data-gallery-filter="all" type="button">
+          All
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-gallery-filter="casket" type="button">
+          Caskets
+        </button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" data-gallery-filter="ambulance" type="button">
+          Ambulance Services
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="row g-4">
+    {% if not gallery %}
+    <div class="col-12">
+      <div class="alert alert-secondary">
+        The gallery is being updated. Please check back later or contact us
+        directly for samples.
+      </div>
+    </div>
+    {% endif %}
+
+    {% for item in gallery %}
+    <div
+      class="col-sm-6 col-lg-4 gallery-item"
+      data-gallery-type="{{ item.type or 'casket' }}"
+    >
+      <div class="card h-100 shadow-sm">
+        <div class="ratio ratio-4x3">
+          <img
+            src="{{ item.imageUrl }}"
+            class="card-img-top object-fit-cover"
+            alt="{{ item.name }}"
+          />
+        </div>
+        <div class="card-body d-flex flex-column">
+          <span
+            class="badge rounded-pill mb-2 {{ 'bg-success-subtle text-success-emphasis' if item.type == 'ambulance' else 'bg-secondary-subtle text-secondary-emphasis' }}"
+          >
+            {{ 'Ambulance Service' if item.type == 'ambulance' else 'Casket' }}
+          </span>
+          <h2 class="h6 card-title mb-1">{{ item.name }}</h2>
+          <p class="fw-semibold mb-2">
+            GHS {{ (item.price or 0) | float | round(2) }}
+          </p>
+          <p class="card-text small text-muted mb-3">
+            For detailed specifications, availability and customisation options,
+            kindly reach out to our team.
+          </p>
+          <a href="/contact" class="btn btn-outline-secondary btn-sm mt-auto">
+            Enquire about this
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% include 'partials/footer.html' %}

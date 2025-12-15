@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ brandName }} - {{ title }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Akaah Casket and Funeral Services provides dignified casket sales, funeral accessories, ambulance services, and funeral logistics in Kumasi – Oduom, Ghana."
+    />
+    <meta
+      name="keywords"
+      content="Akaah, casket, funeral services, ambulance, Kumasi, Ghana, funeral logistics"
+    />
+    <meta name="author" content="Akaah Casket and Funeral Services" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="/css/styles.css" />
+
+    <style>
+      :root {
+        --accent-color: {{ brandAccentColor }};
+        {% if brandAccentColor.lower() in ['#ffffff', '#fff', 'white'] %}
+        --accent-text-color: #020617;
+        --accent-border-color: #e5e7eb;
+        {% else %}
+        --accent-text-color: #ffffff;
+        --accent-border-color: {{ brandAccentColor }};
+        {% endif %}
+      }
+    </style>
+
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('akaah-theme-mode') || 'system';
+          var root = document.documentElement;
+          if (mode === 'light') {
+            root.dataset.theme = 'light';
+          } else if (mode === 'dark') {
+            root.dataset.theme = 'dark';
+          } else {
+            var prefersDark =
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches;
+            root.dataset.theme = prefersDark ? 'dark' : 'light';
+          }
+
+          var fontSize = localStorage.getItem('akaah-font-size');
+          if (fontSize) {
+            root.style.setProperty('--base-font-size', fontSize + 'px');
+          }
+
+          var accent = localStorage.getItem('akaah-accent-color');
+          if (accent) {
+            root.style.setProperty('--accent-color', accent);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="shadow-sm">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center" href="/">
+            {% if logoUrl %}
+            <img
+              src="{{ logoUrl }}"
+              alt="{{ brandName }} logo"
+              class="me-2"
+              style="height: 32px; width: auto"
+            />
+            {% else %}
+            <span class="logo-mark me-2">AC</span>
+            {% endif %}
+            <span>{{ brandName }}</span>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a
+                  class="nav-link {{ 'active' if currentPath == '/' else '' }}"
+                  href="/"
+                  >Home</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link {{ 'active' if currentPath == '/gallery' else '' }}"
+                  href="/gallery"
+                  >Gallery</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link {{ 'active' if currentPath == '/about' else '' }}"
+                  href="/about"
+                  >About</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link {{ 'active' if currentPath == '/contact' else '' }}"
+                  href="/contact"
+                  >Contact</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link {{ 'active' if currentPath == '/settings' else '' }}"
+                  href="/settings"
+                  >Settings</a
+                >
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link {{ 'active' if currentPath.startswith('/admin') else '' }}"
+                  href="/admin"
+                  >Admin</a
+                >
+              </li>
+            </ul>
+            {% if isAuthenticated %}
+            <form class="d-flex ms-lg-3" method="POST" action="/admin/logout">
+              <button class="btn btn-outline-light btn-sm" type="submit">
+                Logout
+              </button>
+            </form>
+            {% endif %}
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="py-5">

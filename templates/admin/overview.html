@@ -1,0 +1,88 @@
+{% include 'partials/header.html' %}
+
+<section class="container-fluid">
+  <div class="row g-4">
+    <aside class="col-md-3 col-lg-2">
+      {% include 'partials/adminSidebar.html' %}
+    </aside>
+    <div class="col-md-9 col-lg-10">
+      <h1 class="h4 mb-4">Dashboard Overview</h1>
+
+      <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <p class="stat-label">Total caskets recorded</p>
+            <p class="stat-value">{{ totalCaskets }}</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <p class="stat-label">Total ambulance services</p>
+            <p class="stat-value">{{ totalAmbulances }}</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <p class="stat-label">Upcoming reminders</p>
+            <p class="stat-value">{{ reminders|length }}</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="stat-card">
+            <p class="stat-label">Today</p>
+            <p class="stat-value">{{ (namespace(today=none).today or '').today if false else (cycler().next() if false else '') }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h6 mb-3">Service overview</h2>
+              <canvas id="overviewChart" height="160"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h2 class="h6 mb-3">Today’s reminders</h2>
+              {% if not reminders %}
+              <p class="small text-muted mb-0">
+                No upcoming reminders recorded yet. Add casket pickup or
+                ambulance service records to see reminders here.
+              </p>
+              {% else %}
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">Date</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Details</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for r in reminders %}
+                    <tr>
+                      <td>{{ r.date }}</td>
+                      <td>{{ r.type }}</td>
+                      <td>{{ r.customerName }}</td>
+                      <td>{{ r.details }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include 'partials/footer.html' %}

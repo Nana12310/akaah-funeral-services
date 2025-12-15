@@ -1,0 +1,89 @@
+    </main>
+
+    <footer class="footer mt-auto py-4 bg-dark text-light">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6 mb-3 mb-md-0">
+            <h5 class="mb-2">{{ brandName }}</h5>
+            <p class="mb-1">Kumasi – Oduom, Ghana</p>
+            <p class="mb-1">
+              Phone:
+              <a
+                href="tel:0244575379"
+                class="text-decoration-none text-light"
+                >0244575379</a
+              >
+            </p>
+            <p class="mb-0">
+              Email:
+              <a
+                href="mailto:mckeownahenkora@gmail.com"
+                class="text-decoration-none text-light"
+                >mckeownahenkora@gmail.com</a
+              >
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <p class="mb-1">
+              &copy; <span id="year"></span> {{ brandName }}. All rights reserved.
+            </p>
+            <div>
+              <a href="/about" class="text-light me-3">About</a>
+              <a href="/contact" class="text-light me-3">Contact</a>
+              <a href="/gallery" class="text-light">Gallery</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div id="page-loader" class="page-loader d-none">
+      <div class="spinner-border text-light" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/js/main.js"></script>
+
+    {% if currentPath == '/settings' %}
+    <script src="/js/settings.js"></script>
+    {% endif %}
+
+    {% if currentPath == '/admin/overview' %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      (function () {
+        const el = document.getElementById('overviewChart');
+        if (!el) return;
+        const labels = {{ chartData['labels']|tojson }};
+        const values = {{ chartData['values']|tojson }};
+        new Chart(el, {
+          type: 'doughnut',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Services',
+                data: values,
+                backgroundColor: ['#6c63ff', '#20c997'],
+              },
+            ],
+          },
+          options: {
+            plugins: {
+              legend: {
+                position: 'bottom',
+              },
+            },
+          },
+        });
+      })();
+    </script>
+    {% endif %}
+  </body>
+</html>

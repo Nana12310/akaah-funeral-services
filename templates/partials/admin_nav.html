@@ -1,0 +1,60 @@
+<nav class="bg-gray-800 text-white p-4">
+    <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-4">
+            <a href="{{ url_for('admin_overview') }}" class="text-xl font-bold">{{ brandName }}</a>
+            <div class="hidden md:flex space-x-4">
+                <a href="{{ url_for('admin_overview') }}" class="hover:text-gray-300">Dashboard</a>
+                <a href="{{ url_for('admin_customers') }}" class="hover:text-gray-300">Customers</a>
+                <a href="{{ url_for('admin_caskets') }}" class="hover:text-gray-300">Caskets</a>
+                <a href="{{ url_for('admin_ambulances') }}" class="hover:text-gray-300">Ambulances</a>
+                <a href="{{ url_for('admin_invoices') }}" class="hover:text-gray-300">Invoices</a>
+                <a href="{{ url_for('admin_gallery') }}" class="hover:text-gray-300">Gallery</a>
+                <a href="{{ url_for('admin_reminders') }}" class="hover:text-gray-300">Reminders</a>
+            </div>
+        </div>
+        
+        <div class="flex items-center space-x-4">
+            {% if isAuthenticated %}
+                <span class="text-sm">Welcome, {{ session.user.username }}</span>
+                <form method="POST" action="{{ url_for('admin_logout') }}" class="inline">
+                    <button type="submit" class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">
+                        Logout
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+        
+        <!-- Mobile menu button -->
+        <div class="md:hidden">
+            <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+        <a href="{{ url_for('admin_overview') }}" class="block hover:text-gray-300">Dashboard</a>
+        <a href="{{ url_for('admin_customers') }}" class="block hover:text-gray-300">Customers</a>
+        <a href="{{ url_for('admin_caskets') }}" class="block hover:text-gray-300">Caskets</a>
+        <a href="{{ url_for('admin_ambulances') }}" class="block hover:text-gray-300">Ambulances</a>
+        <a href="{{ url_for('admin_invoices') }}" class="block hover:text-gray-300">Invoices</a>
+        <a href="{{ url_for('admin_gallery') }}" class="block hover:text-gray-300">Gallery</a>
+        <a href="{{ url_for('admin_reminders') }}" class="block hover:text-gray-300">Reminders</a>
+    </div>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+});
+</script>
