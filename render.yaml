@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: akaah-funeral-services
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT app_flask:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.4
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_ENV
+        value: production
+      - key: BRAND_NAME
+        value: Akaah Casket and Funeral Services
+      - key: CEO_NAME
+        value: Joseph Kwame Aehnkora
+      - key: BRAND_ACCENT_COLOR
+        value: "#1f2937"
+      - key: CONTACT_RECIPIENT_EMAIL
+        value: mckeownahenkora@gmail.com
+      - key: DATABASE_URL
+        fromDatabase:
+          name: akaah-db
+          property: connectionString
+
+databases:
+  - name: akaah-db
+    databaseName: akaah_funeral_services
+    user: akaah_user
